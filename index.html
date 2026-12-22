@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>3D Design concept art 21</title>
+<title>3D Design concept art 24</title>
 <meta name="theme-color" content="#0a0f24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -116,7 +116,9 @@ main{display:flex;gap:6px}
 .rt{flex:none;height:46px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:var(--mute)}
 .rt .i{width:20px;height:20px}
 .rt[aria-pressed=true]{background:linear-gradient(135deg,#2f80ff,#6a5cff);color:#fff;box-shadow:0 0 12px #2f80ff88}
-#xf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 8px 6px;background:var(--bg)}
+#xf{position:absolute;left:6px;right:6px;top:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;z-index:4;box-shadow:0 6px 20px #0008;opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none}
+#xf.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+@media(prefers-reduced-motion:no-preference){#xf{transition:opacity .18s,transform .18s,visibility .18s}}
 #xf .pill{min-height:34px;padding:2px 12px;font-size:13px}
 #xf[hidden],#pvx[hidden]{display:none}
 .ctl{padding:5px 10px;background:var(--panel);border-top:1px solid var(--line);display:grid;gap:4px}
@@ -161,6 +163,7 @@ main{display:flex;gap:6px}
 #imgPic{max-width:100%;max-height:100%;min-width:0;min-height:0;border-radius:8px;background:#fff;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 .ac{background:#fff!important;color:#000!important;border:1px solid #cfd3e3!important;box-shadow:none!important;font-weight:600}
 .bt small{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vb{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:10px;font-weight:600;color:var(--mute);-webkit-text-fill-color:var(--mute);vertical-align:2px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -196,7 +199,7 @@ main{display:flex;gap:6px}
 
 <header>
   <button class="ib" id="bMore" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
-  <div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".5" stop-color="#7b5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M16 3l11 6.3v12.6L16 29 5 21.9V9.3z" fill="url(#lg)"/><path d="M16 3v13m0 0l11-6.7M16 16L5 9.3M16 16v13" stroke="#0a0f24" stroke-width="1.4" fill="none"/></svg><div class="bt"><b>3D Design</b><small>Concept Art Studio · No. <span id="appNo"></span></small></div></div>
+  <div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".5" stop-color="#7b5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M16 3l11 6.3v12.6L16 29 5 21.9V9.3z" fill="url(#lg)"/><path d="M16 3v13m0 0l11-6.7M16 16L5 9.3M16 16v13" stroke="#0a0f24" stroke-width="1.4" fill="none"/></svg><div class="bt"><b>3D Design <span class="vb">No. <span id="appNo">24</span></span></b><small>Concept Art Studio</small></div></div>
   <button class="ib" id="bUndo" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
   <button class="ib" id="bRedo" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
 </header>
@@ -224,9 +227,9 @@ main{display:flex;gap:6px}
   <div class="stage">
     <div class="sheet"><canvas id="cv"></canvas></div>
     <div id="fb" hidden></div>
+    <div id="xf" role="toolbar" aria-label="Actions"><button class="chip pill" data-xf="smaller">− Scale</button><button class="chip pill" data-xf="bigger">+ Scale</button><button class="chip pill" data-xf="rot">Rotate</button><button class="chip pill" data-xf="flip">Flip</button><button class="chip pill" data-xf="ctr">Centre</button><button class="chip pill" data-xf="d3">Make 3D</button><button class="chip pill" data-xf="fx">Animate</button><button class="chip pill" data-xf="del" style="color:#ff6b7a">Delete</button></div>
   </div>
 </main>
-<div id="xf" role="toolbar" aria-label="Transform"><button class="chip pill" data-xf="smaller">− Scale</button><button class="chip pill" data-xf="bigger">+ Scale</button><button class="chip pill" data-xf="rot">Rotate</button><button class="chip pill" data-xf="flip">Flip</button><button class="chip pill" data-xf="ctr">Centre</button><button class="chip pill" data-xf="d3">Make 3D</button><button class="chip pill" data-xf="fx">Animate</button><button class="chip pill" data-xf="del" style="color:#ff6b7a">Delete</button></div>
 <section class="ctl">
   <div class="r1"><button class="sw" id="curC" aria-label="All colours"></button><div class="qc" id="qc"></div><button class="chip pill" id="bBrush" aria-label="Brush style"><span id="bsn">Soft brush</span> ▾</button></div>
   <div class="r2"><label for="sz">Size</label><input id="sz" type="range" min="2" max="40" value="6"><output id="szv">6</output><label for="op">Opacity</label><input id="op" type="range" min="10" max="100" value="100"><output id="opv">100%</output></div>
@@ -4627,7 +4630,7 @@ const cv=$('#cv'),ctx=cv.getContext('2d');
 // Data model: vector objects so later stages can turn strokes into 3D.
 // stroke {t:'s',c,w,p:[[x,y]...]}  text {t:'x',c,s,x,y,txt}
 let objs=[],hist=[],fut=[],tool='pen',prev='pen',color='#111111',size=6,theme='';
-let layers=[{i:1,n:'Layer 1',v:1,k:0}],act=1,artNo=0,fw=0,fdur=3,replay=false,loopP=true,vsc=0,bgi='',artId=null,t3={d:14},bev=0,opa=1,shade=false,pvOn=false,fontKey='sans',lastBr='soft',frames=null,curF=0,H={},bg='#ffffff',grid=false,rulerOn=false,rl={x:200,y:200,a:0},sel=[],uid=1;
+let layers=[{i:1,n:'Layer 1',v:1,k:0}],act=1,xfOn=false,lp=null,artNo=0,fw=0,fdur=3,replay=false,loopP=true,vsc=0,bgi='',artId=null,t3={d:14},bev=0,opa=1,shade=false,pvOn=false,fontKey='sans',lastBr='soft',frames=null,curF=0,H={},bg='#ffffff',grid=false,rulerOn=false,rl={x:200,y:200,a:0},sel=[],uid=1;
 let view={x:0,y:0,k:1},dpr=1,cur=null,erasing=false,pan=null,pinch=null,noDraw=false,textAt=null,drag=null,rdrag=null,lk=0,sa=null,sb=null;
 const ptr=new Map(),DR=['pen','pencil','soft','cal','wat','hi'],SH=['rect','ell','tri','diamond','pent','hex','star','heart','cross','barrow','sphere','line','arrow'],G=24,RL=520,RH=56;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}')||{};objs=s.objs||[];color=s.color||color;size=s.size||size;theme=s.theme||'';
@@ -4834,7 +4837,7 @@ const pState=()=>{const[a,b]=[...ptr.values()];return{d:Math.hypot(a.clientX-b.c
 cv.addEventListener('pointerdown',e=>{
   closeSheet();cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,e);
   if(ptr.size>=2){cur=null;pan=drag=rdrag=null;noDraw=true;if(ptr.size===2)pinch={...pState(),v:{...view}};draw();return}
-  noDraw=false;const q=world(e);
+  noDraw=false;const q=world(e);hideXf();lpStart(e,q);
   if((DR.includes(tool)||SH.includes(tool)||tool==='text')&&!edit({l:act}))return toast('This layer is hidden or locked');
   if(DR.includes(tool)){lk=edgeAt(q);cur={t:'s',c:color,w:size,b:tool,p:[sn(q)]};if(opa<1)cur.a=opa;buildCache()}
   else if(SH.includes(tool)){lk=edgeAt(q);sa=sb=sn(gs(q));cur=mk(tool,sa,sb);buildCache()}
@@ -4851,6 +4854,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{
   if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,e);
+  if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10){clearTimeout(lp.t);lp=null}
   if(ptr.size===2&&pinch){const m=pState();view.x=pinch.v.x+m.mx-pinch.mx;view.y=pinch.v.y+m.my-pinch.my;rq();return}
   if(noDraw||ptr.size!==1)return;const q=world(e);
   if(cur&&DR.includes(tool)){const l=cur.p[cur.p.length-1],n=sn(q);if(Math.hypot(n[0]-l[0],n[1]-l[1])*view.k>1.5){if(rulerOn)cur.p=[cur.p[0],ang(cur.p[0],n)];else cur.p.push(n);liveQ()}}
@@ -4864,6 +4868,7 @@ cv.addEventListener('pointermove',e=>{
 });
 function up(e){
   if(!ptr.has(e.pointerId))return;
+  if(lp){clearTimeout(lp.t);lp=null}
   const wasOne=ptr.size===1&&!noDraw;ptr.delete(e.pointerId);
   if(ptr.size<2)pinch=null;
   if(ptr.size===0){
@@ -4929,7 +4934,7 @@ function ui(){
   $('#bPaint').setAttribute('aria-pressed',DR.includes(tool));$('#curC').style.boxShadow=`0 0 0 3px ${color}`;
   const sm=sheetOn?sheetM:'';
   document.querySelectorAll('.tb[data-tab]').forEach(b=>{const t=b.dataset.tab;b.setAttribute('aria-pressed',t==='draw'?!(tool==='text'||SH.includes(tool)||sm==='shapes'||sm==='stickers'):t==='shapes'?(SH.includes(tool)||sm==='shapes'):t==='text'?tool==='text':t==='stickers'?sm==='stickers':false)});
-  $('#bShp').setAttribute('aria-pressed',SH.includes(tool)||sm==='shapes');$('#shd').setAttribute('aria-pressed',shade);document.querySelectorAll('#xf button').forEach(b=>b.disabled=!selO().length);
+  $('#bShp').setAttribute('aria-pressed',SH.includes(tool)||sm==='shapes');$('#shd').setAttribute('aria-pressed',shade);if(!selO().length)hideXf();
   document.querySelectorAll('#sty [data-sty]').forEach(b=>b.setAttribute('aria-pressed',(!t3?'flat':t3.ec==='#0b46c9'?'gold':t3.ec==='#06205e'?'blue':'3d')===b.dataset.sty));
   if(!recent.includes(color)){recent=[color,...recent].slice(0,6);qcR()}
   $('#qc').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===color));
@@ -4969,9 +4974,9 @@ const TL=[['Draw',[['pencil','Pencil'],['pen','Pen'],['soft','Soft brush'],['cal
  ['Shapes',[['rect','Rectangle'],['ell','Circle'],['tri','Triangle'],['diamond','Diamond'],['pent','Pentagon'],['hex','Hexagon'],['star','Star'],['heart','Heart'],['cross','Cross'],['barrow','Block arrow'],['sphere','Sphere'],['line','Line'],['arrow','Arrow']]],
  ['Edit',[['fill','Fill bucket'],['lasso','Lasso'],['select','Select & move'],['pick','Colour picker']]]];
 $('#tl').innerHTML=TL.filter(g=>g[0]==='Edit').map(([h,a])=>`<h3>${h}</h3><div class="g2">${a.map(([t,n])=>`<button class="chip" data-tool="${t}">${n}</button>`).join('')}</div>`).join('');
-const HINT={fill:'Tap inside a closed shape to fill it',grad:'Tap inside a closed shape to give it a shaded gradient',lasso:'Draw a loop around what you want to select',select:'Tap an object, then drag, resize or rotate it',pick:'Tap anywhere on the page to pick its colour',ruler:'Drag the ruler to move it, or its round end to turn it'};
+const HINT={fill:'Tap inside a closed shape to fill it',grad:'Tap inside a closed shape to give it a shaded gradient',lasso:'Draw a loop around what you want to select',select:'Tap an object to select it. Press and hold one for more options',pick:'Tap anywhere on the page to pick its colour',ruler:'Drag the ruler to move it, or its round end to turn it'};
 function setTool(t){if(t==='pick'&&tool!=='pick')prev=DR.includes(tool)?tool:'pen';if(t==='ruler'&&!rulerOn){rulerOn=true;placeRuler()}
-  if(t!=='select')sel=[];tool=t;save();ui();draw();if(HINT[t])toast(HINT[t])}
+  if(t!=='select')sel=[];hideXf();tool=t;save();ui();draw();if(HINT[t])toast(HINT[t])}
 const side=$('#side'),scrim=$('#scrim');let sOpen=false;
 function openSide(){if(sOpen)return;closeSheet();sOpen=true;side.classList.add('on');scrim.classList.add('on');lyr();frl();prp();ui();history.pushState({s:1},'');setTimeout(()=>$('#sClose').focus(),30)}
 function closeSide(p){if(!sOpen)return;sOpen=false;side.classList.remove('on');scrim.classList.remove('on');if(!p)history.back()}
@@ -5154,7 +5159,8 @@ $('#xf').addEventListener('click',e=>{const b=e.target.closest('[data-xf]');if(!
   const cx=(bb[0]+bb[2])/2,cy=(bb[1]+bb[3])/2,P=pgB();
   if(k==='flip')mutate(()=>selO().forEach(o=>{if(o.t==='s')o.p=o.p.map(q=>[2*cx-q[0],q[1]]);else if(o.t==='p'){o.x=2*cx-o.x-o.w;o.fl=!o.fl}else o.x=2*cx-o.x-tb(o)[0]}));
   else{const M={cx,cy,s:1,a:0,dx:0,dy:0};if(k==='smaller')M.s=.87;else if(k==='bigger')M.s=1.15;else if(k==='rot')M.a=Math.PI/2;else{M.dx=(P[0]+P[2])/2-cx;M.dy=(P[1]+P[3])/2-cy}
-    mutate(()=>selO().forEach(o=>Object.assign(o,tf(o,M))))}});
+    mutate(()=>selO().forEach(o=>Object.assign(o,tf(o,M))))}
+  showXf()});
 $('#bNew').onclick=()=>openDlg({title:'Start a new project?',msg:'All frames and drawings are removed. Save your project first if you want to keep it.',ok:'New project',cancel:'Keep working',onOk:()=>{frames=[{id:1,n:'Frame 1',m:1,objs:[],layers:[{i:1,n:'Layer 1',v:1,k:0}],act:1,bg:'#ffffff'}];curF=0;H={};hist=[];fut=[];artId=null;artNo=0;artLbl();loadF();toast('New project started')}});
 $('#bOpen2').onclick=()=>$('#fOpen').click();$('#bSave2').onclick=()=>saveGal();
 $('#bShare').onclick=()=>exportPng(true);
@@ -5338,9 +5344,19 @@ $('#bInst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv
 addEventListener('appinstalled',()=>{$('#bInst').hidden=true;toast('Installed. Open it from your home screen')});
 function nextNo(){let n=0;try{n=+localStorage.getItem('inkform.seq')||0}catch(e){}n++;try{localStorage.setItem('inkform.seq',n)}catch(e){}return n}
 function artName(){return '3D Design concept art '+artNo}
-const APP_NO=21,APP_DATE='19 Dec 2026';
+const APP_NO=24,APP_DATE='19 Dec 2026';
 function artLbl(){$('#appNo').textContent=APP_NO;$('#appInfo').textContent='3D Design concept art '+APP_NO+' · built '+APP_DATE;$('#artInfo').textContent=artNo?'Artwork: '+artName():'Artwork: not saved yet'}
 function ensureNo(){if(!artNo){artNo=nextNo();save();artLbl()}return artNo}
+function lpStart(e,q){if(lp)clearTimeout(lp.t);lp=null;if(['eraser','fill','grad','pick'].includes(tool))return;lp={x:e.clientX,y:e.clientY,id:e.pointerId,q,t:setTimeout(lpFire,480)}}
+function lpFire(){if(!lp||!ptr.has(lp.id)||ptr.size!==1)return;const q=lp.q,k=view.k;lp=null;
+  const t=[...ordered()].reverse().find(o=>edit(o)&&hit(o,q[0],q[1],8/k));if(!t)return;
+  cur=null;erasing=false;drag=null;rdrag=null;pan=null;textAt=null;noDraw=true;hc=false;
+  if(!sel.includes(t.i))sel=[t.i];tool='select';if(navigator.vibrate)navigator.vibrate(15);
+  ui();draw();showXf()}
+function showXf(){const b=selBox();if(!b||pvOn)return hideXf();const x=$('#xf'),H=cv.getBoundingClientRect().height,h=x.offsetHeight||48,k=view.k,y0=b[1]*k+view.y,y1=b[3]*k+view.y;
+  let top=y1+26;if(top+h>H-4){top=y0-38-h;if(top<4)top=H-h-6}
+  x.style.top=Math.max(4,top)+'px';x.classList.add('on');xfOn=true}
+function hideXf(){xfOn=false;$('#xf').classList.remove('on')}
 ['contextmenu','selectstart','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest||!e.target.closest('input,textarea,#imgPic'))e.preventDefault()}));
 document.addEventListener('gesturestart',e=>e.preventDefault());
 artLbl();syncBg();applyTheme();lyr();frl();ui();fit();
